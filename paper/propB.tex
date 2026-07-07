@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={The Riemann hypothesis and hyperbolicity of the shift-zero Jensen polynomials for infinitely many degrees},
+  pdfauthor={Jeremy Torregrosa},
+  pdfsubject={Riemann hypothesis; Jensen polynomials; Laguerre-Polya class},
+  pdfkeywords={Riemann hypothesis, Jensen polynomials, Hurwitz theorem, Laguerre-Polya class}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\LP}{\mathcal{L\!P}}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+
+\title{The Riemann hypothesis and hyperbolicity of the\\ shift-zero Jensen polynomials for infinitely many degrees}
+\author{Jeremy Torregrosa\thanks{Independent researcher. Correspondence: \texttt{jeremytorregrosa@icloud.com}.}}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $J_d$ denote the degree-$d$ Jensen polynomial of the Riemann $\xi$-function at its centre of symmetry (shift $n=0$). P\'olya's classical criterion relates RH to the hyperbolicity of the Jensen polynomials attached to the Taylor coefficients of $\xi$; in the shift-zero normalisation used here it states that the Riemann hypothesis (RH) holds if and only if $J_d$ is hyperbolic for \emph{every} $d\ge1$. We record an elementary sharpening: hyperbolicity of $J_d$ for \emph{infinitely many} $d$ already implies RH; hence RH is equivalent to hyperbolicity of $J_d$ for infinitely many~$d$. The proof is a short normal-families argument---the rescaled polynomials $J_d(x/d)$ converge locally uniformly to the entire function $F$ with $\xi(\tfrac12+z)=F(z^2)$, and Hurwitz's theorem forbids $F$ a non-real zero. The point is that this ``infinitely many degrees'' condition is exactly the gap left open by the known unconditional results (finite-range verification and the per-degree theorems of Griffin--Ono--Rolen--Zagier): it is strictly weaker than ``all $d$'', yet already equivalent to RH. \textbf{We make no claim of progress toward RH}: the note only relocates RH as this gap. We have not located the precise implication ``infinitely many hyperbolic shift-zero degrees $\Rightarrow$ RH'' in the literature and pose it as a question.
+\end{abstract}
+
+\section{Introduction and statement}
+
+Let $\xi$ denote the completed Riemann $\xi$-function
+\[
+  \xi(s)=\tfrac12\,s(s-1)\,\pi^{-s/2}\,\Gamma\!\left(\tfrac{s}{2}\right)\zeta(s),
+\]
+which is entire of order $1$ and satisfies $\xi(s)=\xi(1-s)$. In particular $z\mapsto \xi(\tfrac12+z)$ is even, so there is an entire function $F$ with
+\begin{equation}\label{eq:Fdef}
+  \xi\!\left(\tfrac12+z\right)=F(z^2),\qquad
+  F(x)=\sum_{m\ge0} a_m x^m,\quad a_m=\frac{\xi^{(2m)}(\tfrac12)}{(2m)!}.
+\end{equation}
+Write $\gamma_j:=j!\,a_j$. For a real sequence $(\gamma_j)_{j\ge0}$ the \emph{Jensen polynomial of degree $d$ and shift $n$} is
+\[
+  J^{d,n}(X)=\sum_{j=0}^{d}\binom{d}{j}\gamma_{n+j}X^{j}.
+\]
+A real polynomial is \emph{hyperbolic} if all of its zeros are real. Throughout we work at shift $n=0$ and abbreviate
+\[
+  J_d(X):=J^{d,0}(X)=\sum_{j=0}^{d}\binom{d}{j}\gamma_j X^j.
+\]
+These are the Jensen polynomials of $\xi$ at its centre of symmetry; the sequence $(\gamma_j)$ is the exponential-generating-coefficient sequence of $F$, so $F(x)=\sum_{j\ge0}\gamma_j x^j/j!$.
+
+\begin{proposition}[Boundary form of P\'olya's criterion]\label{prop:B}
+The following are equivalent.
+\begin{enumerate}
+  \item[\textup{(1)}] \textup{(RH)} Every non-trivial zero of $\zeta$ has real part $\tfrac12$.
+  \item[\textup{(2)}] $J_d$ is hyperbolic for \emph{every} $d\ge1$.
+  \item[\textup{(3)}] $J_d$ is hyperbolic for \emph{infinitely many} $d$.
+\end{enumerate}
+\end{proposition}
+
+The equivalence $(1)\Leftrightarrow(2)$ is classical: it is P\'olya's theorem \cite{Polya1927} (see also \cite{CNV1986,GORZ2019}). The content of this note is the single implication $(3)\Rightarrow(1)$, which upgrades ``every $d$'' to ``infinitely many $d$'', together with the observation \eqref{sec:sharp} that this is exactly the gap left open by all current unconditional work. The implication $(1)\Rightarrow(2)$ and the trivial $(2)\Rightarrow(3)$ are included only to make the statement self-contained.
+
+\paragraph{What is \emph{not} claimed.} Proposition~\ref{prop:B} does not bring a proof of RH any closer. It renames RH as the ``infinitely many degrees'' gap of the shift-zero Jensen program, in the spirit of the many known equivalent reformulations of RH. Hyperbolicity verified for finitely many $d$ is \emph{not} evidence for RH. See \S\ref{sec:noclaims}.
+
+\section{The function \texorpdfstring{$F$}{F}: positivity and genus}
+
+\begin{lemma}[Positivity]\label{lem:P}
+For every $m\ge0$ one has $a_m>0$; hence $\gamma_j>0$ for all $j$ and $F(x)>0$ for all $x\ge0$. In particular $F(0)=a_0=\xi(\tfrac12)>0$.
+\end{lemma}
+
+\begin{proof}
+By the classical Fourier representation of the Riemann $\Xi$-function (Riemann; P\'olya \cite{Polya1926}; see also \cite{CNV1986}),
+\[
+  \xi\!\left(\tfrac12+z\right)=4\int_0^\infty \Phi(u)\cosh(zu)\,du,\qquad
+  \Phi(u)=\sum_{n\ge1}\bigl(2\pi^2 n^4 e^{9u/2}-3\pi n^2 e^{5u/2}\bigr)e^{-\pi n^2 e^{2u}},
+\]
+where $\Phi(u)>0$ for all $u\ge0$; the positivity of $\Phi$ is the classical non-trivial point (P\'olya \cite{Polya1926}; see also Csordas--Norfolk--Varga \cite{CNV1986}). Expanding $\cosh(zu)=\sum_{m\ge0}(zu)^{2m}/(2m)!$ and comparing with \eqref{eq:Fdef} gives
+\begin{equation}\label{eq:amrep}
+  a_m=\frac{4}{(2m)!}\int_0^\infty \Phi(u)\,u^{2m}\,du>0 .
+\end{equation}
+Then $\gamma_j=j!\,a_j>0$ and $F(x)=\sum_{m\ge0}a_m x^m>0$ for $x\ge0$.
+\end{proof}
+
+\begin{remark}
+Representation \eqref{eq:amrep} was checked numerically against the Taylor coefficients of $\xi(\tfrac12+z)$ to $20$ significant digits for $m=0,1,2,3$; see \S\ref{sec:num}. It is used here only for the positivity $a_m>0$, which is all the proof requires.
+\end{remark}
+
+\begin{lemma}[Genus and the RH reformulation]\label{lem:G}
+$F$ is entire of order $\tfrac12$; hence it has genus $0$ and a Hadamard product with no exponential factor,
+\[
+  F(x)=F(0)\prod_{k}\Bigl(1-\frac{x}{x_k}\Bigr),\qquad \sum_k \frac{1}{|x_k|}<\infty,
+\]
+where $(x_k)$ are the zeros of $F$. Moreover
+\[
+  \text{RH}\iff \text{every } x_k \text{ is real and negative}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\xi(\tfrac12+z)$ is entire of order $1$ in $z$ and equals $F(z^2)$, the function $F$ is entire of order $\tfrac12$. An entire function of order $<1$ has genus $0$, so its exponent of convergence is $\le\tfrac12<1$, giving $\sum_k|x_k|^{-1}<\infty$ and the stated Hadamard product without exponential factor (Hadamard's theorem).
+
+The zeros of $\xi(\tfrac12+z)=F(z^2)$ are $z=\pm\sqrt{x_k}$, and a non-trivial zero $\rho=\tfrac12+z$ of $\zeta$ has $\Real\rho=\tfrac12$ iff $\Real z=0$, i.e.\ iff $z$ is purely imaginary, i.e.\ iff $z^2=x_k\le0$ is real and non-positive. By Lemma~\ref{lem:P}, $F(x)>0$ for $x\ge0$, so no $x_k$ lies in $[0,\infty)$; thus RH holds iff every $x_k$ is real and (strictly) negative.
+\end{proof}
+
+\section{The rescaled limit}
+
+\begin{lemma}[Rescaled convergence]\label{lem:C}
+$J_d(x/d)\to F(x)$ uniformly on compact subsets of $\C$ as $d\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Writing $\gamma_j=j!\,a_j$,
+\[
+  J_d\!\left(\frac{x}{d}\right)
+   =\sum_{j=0}^{d}\binom{d}{j}\frac{j!\,a_j}{d^{\,j}}\,x^{j}
+   =\sum_{j=0}^{d} e_{d,j}\,a_j\,x^{j},
+   \qquad
+   e_{d,j}=\frac{d!}{(d-j)!\,d^{\,j}}=\prod_{i=0}^{j-1}\Bigl(1-\frac{i}{d}\Bigr)\in[0,1],
+\]
+and $e_{d,j}\to1$ as $d\to\infty$ for each fixed $j$. On a disc $|x|\le R$,
+\[
+  \bigl|J_d(x/d)-F(x)\bigr|
+  \le \sum_{j=0}^{d}(1-e_{d,j})\,a_j R^{j}+\sum_{j>d} a_j R^{j}.
+\]
+The second sum is the tail of the convergent series $\sum_j a_j R^j$ ($F$ is entire), hence $\to0$. In the first sum each term $(1-e_{d,j})a_jR^j\to0$ and is dominated by the summable $a_jR^j$, so by dominated convergence the sum $\to0$. Both bounds are uniform in $|x|\le R$.
+\end{proof}
+
+\section{Proof of Proposition~\ref{prop:B}}
+
+\paragraph{$(1)\Rightarrow(2)$ (P\'olya's direction, via P\'olya--Schur).}
+Assume RH. By Lemmas~\ref{lem:P} and~\ref{lem:G}, $F(x)=F(0)\prod_k(1+x/|x_k|)$ with $|x_k|>0$ and $\sum_k|x_k|^{-1}<\infty$; that is, $F$ lies in the Laguerre--P\'olya class $\LP^+$ of locally uniform limits of real polynomials with only real non-positive zeros. Writing $F(x)=\sum_j \gamma_j x^j/j!$ with $\gamma_j>0$, the P\'olya--Schur theorem \cite{PolyaSchur1914} states that a non-negative sequence $(\gamma_j)$ whose generating function $\sum_j\gamma_j x^j/j!$ belongs to $\LP^+$ is a \emph{multiplier sequence}: the diagonal operator $T(x^j)=\gamma_j x^j$ maps hyperbolic polynomials to hyperbolic polynomials. Applying $T$ to the hyperbolic polynomial $(1+X)^d$,
+\[
+  T\bigl((1+X)^d\bigr)=\sum_{j=0}^{d}\binom{d}{j}\gamma_j X^j=J_d(X),
+\]
+so $J_d$ is hyperbolic for every $d$. \hfill$\square$
+
+\paragraph{$(2)\Rightarrow(3)$.} Trivial.
+
+\paragraph{$(3)\Rightarrow(1)$ (the point of this note).}
+Let $d_1<d_2<\cdots$ be an infinite sequence with $J_{d_k}$ hyperbolic, and set
+\[
+  P_k(x):=J_{d_k}\!\left(\frac{x}{d_k}\right).
+\]
+Each $P_k$ is hyperbolic: it is the image of the hyperbolic polynomial $J_{d_k}$ under the real dilation $x\mapsto x/d_k$ ($d_k>0$), which only rescales the (real) roots. By Lemma~\ref{lem:C}, $P_k\to F$ locally uniformly on $\C$.
+
+Suppose, for contradiction, that $F$ has a zero $x_0\notin\R$. Since $F\not\equiv0$ (Lemma~\ref{lem:P} gives $F(0)>0$), its zeros are isolated, so we may choose $\rho>0$ with
+\[
+  \overline{D(x_0,\rho)}\cap\R=\varnothing
+  \quad\text{and}\quad F\neq0 \text{ on the circle } \partial D(x_0,\rho).
+\]
+By Hurwitz's theorem, for all sufficiently large $k$ the polynomial $P_k$ has the same number of zeros (with multiplicity) in $D(x_0,\rho)$ as $F$, namely at least one. But every zero of $P_k$ is real, while $D(x_0,\rho)$ is disjoint from $\R$---a contradiction. Hence every zero of $F$ is real. By Lemma~\ref{lem:P}, $F(x)>0$ for $x\ge0$, so no zero is non-negative; thus every zero of $F$ is real and negative, which is RH by Lemma~\ref{lem:G}. \hfill$\square$
+
+\begin{remark}
+The argument for $(3)\Rightarrow(1)$ is purely local: no control on how the zeros of $P_k$ escape to infinity is needed, since Hurwitz's theorem operates inside the fixed bounded disc $D(x_0,\rho)$. The rescaling by $1/d_k$ and the normalisation $P_k(0)=F(0)=\xi(\tfrac12)\neq0$ prevent the limit from degenerating.
+\end{remark}
+
+\section{Why the statement is sharp}\label{sec:sharp}
+
+The interest of Proposition~\ref{prop:B} is that condition~(3) is genuinely weaker than~(2), yet not attainable by any current unconditional method; the ``infinitely many degrees'' gap is therefore \emph{equivalent} to RH.
+
+\begin{itemize}
+  \item \textbf{Finite verification.} The shift-zero Jensen polynomials $J_d$ are known to be hyperbolic unconditionally for all $d\le 2\cdot10^{17}$ (Chasse; reported in \cite[\S1]{GORZ2019}), and classically for $d\le3$ via the Tur\'an and higher-order Tur\'an inequalities \cite{CNV1986,DimitrovLucas2011}. This is a statement about \emph{finitely many} $d$ and, by itself, says nothing about condition~(3).
+  \item \textbf{Per-degree and large-shift results.} Griffin, Ono, Rolen and Zagier \cite{GORZ2019} prove that for each fixed degree $d$ the Jensen polynomials $J^{d,n}$ are hyperbolic for all but a density-zero set of shifts $n$, and hyperbolic for all $d\le8$ at shift $0$; the $\xi$-refinement is \cite{GORTTW2022}. These are ``large-shift'' ($n\to\infty$) or fixed-$d$ statements. They do not produce an infinite family of hyperbolic shift-zero degrees.
+\end{itemize}
+
+Thus between ``$d\le2\cdot10^{17}$'' (finite) and ``infinitely many $d$'' (condition~(3)) lies the whole of RH: no ``almost-RH'' can be extracted along this route by enlarging the finite range or by shrinking the exceptional shift set. In this sense Proposition~\ref{prop:B} is a boundary statement delimiting the shift-zero Jensen program, not a path through it.
+
+\section{Numerical sanity check}\label{sec:num}
+
+The accompanying script (see \S\ref{sec:repro}) performs two independent, mutually consistent computations of the coefficients $a_m$---(i) a Cauchy contour integral for the Taylor coefficients of $\xi(\tfrac12+z)$, and (ii) the integral representation \eqref{eq:amrep}---and checks hyperbolicity of $J_d$ for small $d$. To $60$ significant digits one finds
+\[
+\begin{aligned}
+  a_0=\xi(\tfrac12) &= 0.497120778188314109912773739685\ldots,\\
+  a_1 &= 0.0114859721575727\ldots,\\
+  a_2 &= 0.000123452018070\ldots,
+\end{aligned}
+\]
+the degree-two Tur\'an inequality
+\[
+  \gamma_1^2-\gamma_0\gamma_2=a_1^2-2a_0a_2=9.18642982\ldots\times10^{-6}>0,
+\]
+and $J_d$ hyperbolic (all roots real, $\max|\Imag(\text{root})|=0$ within working precision) for $2\le d\le40$. \textbf{This is a sanity check, not evidence for RH}: hyperbolicity in a finite range is consistent with, but does not support, condition~(3). (Fixed-radius contour reconstruction of $a_m$ becomes ill-conditioned for $d\gtrsim45$; the artefact is numerical, not a counterexample.)
+
+\section{Reproducibility}\label{sec:repro}
+
+All code and data are archived at the repository accompanying this note (DOI via Zenodo; see the repository \texttt{README}). The script \texttt{reproduce\_pilot.py} regenerates every number in \S\ref{sec:num} from scratch using \texttt{mpmath} arbitrary-precision arithmetic.
+
+\section{Methodology and non-claims}\label{sec:noclaims}
+
+\paragraph{Methodology.} AI tools were used for exploratory computation and referee-style checking; the author is responsible for all statements and proofs. Every step above is elementary and classical (Hadamard factorisation, P\'olya--Schur multiplier sequences, Hurwitz's theorem) and is intended to be checkable by a human referee in a short sitting; the numerics are reproducible from the accompanying script.
+
+\paragraph{Non-claims.} Proposition~\ref{prop:B} does not prove, nor bring closer, the Riemann hypothesis; it reformulates RH as an equivalent gap. Finite hyperbolicity checks are not evidence for RH. The mathematics is classical; the only contribution is the boundary observation $(3)\Rightarrow(1)$ and its framing. \textbf{Open question.} We have not found the precise implication ``$J_d$ hyperbolic for infinitely many $d$ $\Rightarrow$ RH'' stated in the literature. Is it known, folklore, or new? Corrections and references are welcome.
+
+\begin{thebibliography}{9}
+
+\bibitem{CNV1986}
+G.~Csordas, T.~S.~Norfolk, R.~S.~Varga,
+\emph{The Riemann hypothesis and the Tur\'an inequalities},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{296} (1986), no.~2, 521--541.
+
+\bibitem{DimitrovLucas2011}
+D.~K.~Dimitrov, F.~R.~Lucas,
+\emph{Higher order Tur\'an inequalities for the Riemann $\xi$-function},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{139} (2011), no.~3, 1013--1022.
+
+\bibitem{GORZ2019}
+M.~Griffin, K.~Ono, L.~Rolen, D.~Zagier,
+\emph{Jensen polynomials for the Riemann zeta function and other sequences},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{116} (2019), no.~23, 11103--11110.
+\href{https://arxiv.org/abs/1902.07321}{arXiv:1902.07321};
+\href{https://doi.org/10.1073/pnas.1902572116}{doi:10.1073/pnas.1902572116}.
+
+\bibitem{GORTTW2022}
+M.~Griffin, K.~Ono, L.~Rolen, J.~Thorner, Z.~Tripp, I.~Wagner,
+\emph{Jensen polynomials for the Riemann $\xi$-function},
+Adv.\ Math.\ \textbf{397} (2022), Paper No.~108186.
+\href{https://arxiv.org/abs/1910.01227}{arXiv:1910.01227}.
+
+\bibitem{Polya1926}
+G.~P\'olya,
+\emph{Bemerkung \"uber die Integraldarstellung der Riemannschen $\xi$-Funktion},
+Acta Math.\ \textbf{48} (1926), 305--317.
+
+\bibitem{Polya1927}
+G.~P\'olya,
+\emph{\"Uber die algebraisch-funktionentheoretischen Untersuchungen von J.~L.~W.~V.~Jensen},
+Kgl.\ Danske Vid.\ Sel.\ Math.-Fys.\ Medd.\ \textbf{7} (1927), 3--33.
+
+\bibitem{PolyaSchur1914}
+G.~P\'olya, J.~Schur,
+\emph{\"Uber zwei Arten von Faktorenfolgen in der Theorie der algebraischen Gleichungen},
+J.\ Reine Angew.\ Math.\ \textbf{144} (1914), 89--113.
+
+\end{thebibliography}
+
+\end{document}

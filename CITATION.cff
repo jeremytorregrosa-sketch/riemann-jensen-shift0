@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this note or its code, please cite it as below."
+title: "The Riemann hypothesis and hyperbolicity of the shift-zero Jensen polynomials for infinitely many degrees"
+abstract: >-
+  Polya (1927) proved that the Riemann hypothesis (RH) is equivalent to
+  hyperbolicity of every Jensen polynomial of the Riemann xi-function at its
+  centre of symmetry (shift n = 0). This note records an elementary sharpening:
+  hyperbolicity for infinitely many degrees already implies RH, so RH is
+  equivalent to hyperbolicity of the shift-zero Jensen polynomial J_d for
+  infinitely many d. The proof is a short normal-families / Hurwitz argument via
+  the rescaled limit J_d(x/d) -> F(x), where xi(1/2 + z) = F(z^2). No claim of
+  progress toward RH is made; the note relocates RH as an equivalent gap and
+  includes reproducible numerics.
+type: article
+authors:
+  - family-names: Torregrosa
+    given-names: Jeremy
+    email: jeremytorregrosa@icloud.com
+keywords:
+  - Riemann hypothesis
+  - Jensen polynomials
+  - Riemann xi-function
+  - hyperbolicity
+  - Polya-Schur multiplier sequences
+  - entire functions
+license: CC-BY-4.0
+date-released: 2026-07-07
+version: "1.0"

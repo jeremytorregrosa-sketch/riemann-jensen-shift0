@@ -1,0 +1,25 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "title": "The Riemann hypothesis and hyperbolicity of the shift-zero Jensen polynomials for infinitely many degrees",
+  "creators": [
+    {
+      "name": "Torregrosa, Jeremy"
+    }
+  ],
+  "description": "<p>A short, self-contained note. P&oacute;lya (1927) proved that the Riemann hypothesis (RH) is equivalent to hyperbolicity of every Jensen polynomial of the Riemann &xi;-function at its centre of symmetry (shift n = 0). This note records an elementary sharpening: hyperbolicity for <em>infinitely many</em> degrees already implies RH, so RH is equivalent to hyperbolicity of the shift-zero Jensen polynomial J_d for infinitely many d. The proof is a short normal-families / Hurwitz argument via the rescaled limit J_d(x/d) &rarr; F(x), where &xi;(1/2 + z) = F(z^2).</p><p><strong>Non-claims:</strong> this is not a proof of, nor progress toward, RH; it is a reformulation. Finite hyperbolicity checks are a sanity check, not evidence. The mathematics is classical (Hadamard factorisation, P&oacute;lya&ndash;Schur multiplier sequences, Hurwitz's theorem); the contribution is the boundary implication and its framing. The precise implication was not located in the literature and is posed as an open question. Includes fully reproducible arbitrary-precision numerics.</p><p><em>Methodology disclosure:</em> developed and verified with substantial assistance from AI systems used as reasoning and computation aids; the author directed the work and is responsible for its content.</p>",
+  "keywords": [
+    "Riemann hypothesis",
+    "Jensen polynomials",
+    "Riemann xi-function",
+    "hyperbolicity",
+    "Laguerre-Polya class",
+    "Polya-Schur multiplier sequences",
+    "Turan inequalities",
+    "entire functions",
+    "number theory"
+  ],
+  "notes": "Text: CC BY 4.0. Code: MIT. Numerics reproducible via code/reproduce_pilot.py (requires mpmath)."
+}
