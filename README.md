@@ -82,11 +82,17 @@ cd paper && pdflatex propB.tex && pdflatex propB.tex
 
 ## Methodology (full disclosure)
 
-AI tools were used for exploratory computation and referee-style checking; the
-author is responsible for all statements and proofs. Every step is elementary and
-classical and is meant to be checkable by a human referee in a short sitting; the
-numerics are reproducible from `code/reproduce_pilot.py`. The note is released
-precisely to invite independent human scrutiny.
+This note originated in an AI-assisted exploration. Two AI systems — Anthropic's
+Claude and OpenAI's Codex — generated candidate ideas, proposed and refined the
+proof strategy, and carried out the symbolic and numerical computations, in an
+iterative loop in which the author set the direction, chose which lines to pursue,
+and verified and takes final responsibility for every statement and proof.
+Following current publishing standards, under which an author must be a person who
+can take responsibility for the work, the AI systems are credited here as tools
+rather than as authors. The mathematics is classical and the one possibly-new
+point is elementary; every step is checkable by hand and the numerics are
+reproducible from `code/reproduce_pilot.py`. The note is released precisely to
+invite independent human scrutiny.
 
 ## Citing
 
