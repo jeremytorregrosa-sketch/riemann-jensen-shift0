@@ -10,6 +10,7 @@
   pdfsubject={Riemann hypothesis; Jensen polynomials; Laguerre-Polya class},
   pdfkeywords={Riemann hypothesis, Jensen polynomials, Hurwitz theorem, Laguerre-Polya class}
 }
+\usepackage{xurl}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
@@ -25,7 +26,7 @@
 \DeclareMathOperator{\Imag}{Im}
 
 \title{The Riemann hypothesis and hyperbolicity of the\\ shift-zero Jensen polynomials for infinitely many degrees}
-\author{Jeremy Torregrosa\thanks{Independent researcher. Correspondence: \texttt{jeremytorregrosa@icloud.com}.}}
+\author{Jeremy Torregrosa\thanks{Independent researcher. Correspondence: \texttt{jeremytorregrosa@icloud.com}. Code, data, and the source of this note are archived on Zenodo, \href{https://doi.org/10.5281/zenodo.21242286}{DOI:10.5281/zenodo.21242286} (development repository: \url{https://github.com/jeremytorregrosa-sketch/riemann-jensen-shift0}).}}
 \date{July 2026}
 
 \begin{document}
@@ -190,7 +191,7 @@ and $J_d$ hyperbolic (all roots real, $\max|\Imag(\text{root})|=0$ within workin
 
 \section{Reproducibility}\label{sec:repro}
 
-All code and data are archived at the repository accompanying this note (DOI via Zenodo; see the repository \texttt{README}). The script \texttt{reproduce\_pilot.py} regenerates every number in \S\ref{sec:num} from scratch using \texttt{mpmath} arbitrary-precision arithmetic.
+All code and data are archived on Zenodo, \href{https://doi.org/10.5281/zenodo.21242286}{DOI:10.5281/zenodo.21242286}, with the development repository on GitHub (\url{https://github.com/jeremytorregrosa-sketch/riemann-jensen-shift0}). The script \texttt{reproduce\_pilot.py} regenerates every number in \S\ref{sec:num} from scratch using \texttt{mpmath} arbitrary-precision arithmetic.
 
 \section{Methodology and non-claims}\label{sec:noclaims}
 

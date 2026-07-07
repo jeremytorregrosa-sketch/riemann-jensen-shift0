@@ -50,6 +50,6 @@ The converse RH $\Rightarrow$ (2) $\Rightarrow$ (3) is Pólya's direction (also 
 
 **Why I think this might be worth recording (but please tell me if it's already known).** It is the exact complement of the unconditional results: the shift-0 polynomials are known hyperbolic for $d\le 2\cdot10^{17}$ (finite), and Griffin–Ono–Rolen–Zagier prove per-degree density-1 / large-shift hyperbolicity — but none of these gives an *infinite* family of hyperbolic shift-0 degrees, and by the above that infinite family is exactly RH. So there is no "almost-RH" reachable by extending the finite range or shrinking the exceptional shift set along this route.
 
-I make **no claim of progress toward RH** — this is only a reformulation. Full note with details and reproducible numerics: [Zenodo DOI / GitHub link].
+I make **no claim of progress toward RH** — this is only a reformulation. Full note with details and reproducible numerics: DOI [10.5281/zenodo.21242286](https://doi.org/10.5281/zenodo.21242286) (GitHub: <https://github.com/jeremytorregrosa-sketch/riemann-jensen-shift0>).
 
 Thanks in advance for any pointer to prior appearances of (3) $\Rightarrow$ RH.

@@ -1,5 +1,7 @@
 # RH and the shift-zero Jensen polynomials for infinitely many degrees
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21242286.svg)](https://doi.org/10.5281/zenodo.21242286)
+
 A short, self-contained note recording an elementary sharpening of Pólya's
 Jensen-polynomial criterion for the Riemann hypothesis (RH), together with
 fully reproducible numerics.
@@ -88,7 +90,7 @@ precisely to invite independent human scrutiny.
 
 ## Citing
 
-See `CITATION.cff`, or cite the archived version by its Zenodo DOI once deposited.
+Archived on Zenodo: [10.5281/zenodo.21242286](https://doi.org/10.5281/zenodo.21242286). See also `CITATION.cff`.
 
 ## License
 
